@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alok Kumar | Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #3b4cca;
+      --dark: #1a1a2e;
+      --light: #f8f9ff;
+      --text: #333;
+      --muted: #666;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', sans-serif; color: var(--text); background: white; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 60px; z-index: 100;
+    }
+    .logo { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 80px 20px 40px;
+    }
+    .hero-inner h1 { font-size: 52px; font-weight: 800; color: var(--dark); line-height: 1.1; }
+    .hero-inner h1 span { color: var(--primary); }
+    .hero-inner p { font-size: 18px; color: var(--muted); margin: 16px 0 32px; max-width: 500px; }
+    .btn {
+      display: inline-block; background: var(--primary); color: white;
+      padding: 14px 32px; border-radius: 8px; text-decoration: none;
+      font-size: 15px; font-weight: 600; transition: background 0.2s;
+    }
+    .btn:hover { background: #2d3aaa; }
+    .btn-outline {
+      background: transparent; border: 2px solid var(--primary); color: var(--primary);
+      margin-left: 12px;
+    }
+    .btn-outline:hover { background: var(--primary); color: white; }
+
+    /* SECTIONS */
+    section { padding: 80px 60px; }
+    section:nth-child(even) { background: var(--light); }
+    .section-title { font-size: 32px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 48px; font-size: 15px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .about-text p { font-size: 15px; line-height: 1.8; color: var(--muted); margin-bottom: 16px; }
+    .about-stats { display: flex; gap: 32px; margin-top: 24px; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 32px; font-weight: 800; color: var(--primary); }
+    .stat .label { font-size: 12px; color: var(--muted); }
+    .avatar-box {
+      background: linear-gradient(135deg, var(--primary), #7b8bff);
+      border-radius: 20px; height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 96px;
+    }
+
+    /* SKILLS */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill-tag {
+      background: white; border: 2px solid #e0e4ff;
+      border-radius: 8px; padding: 10px 18px;
+      font-size: 14px; font-weight: 600; color: var(--primary);
+      transition: all 0.2s;
+    }
+    .skill-tag:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .project-card {
+      background: white; border-radius: 14px; padding: 28px;
+      box-shadow: 0 4px 20px rgba(80,100,200,0.08);
+      border: 1px solid #e8ecff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(80,100,200,0.16); }
+    .project-icon { font-size: 36px; margin-bottom: 14px; }
+    .project-card h3 { font-size: 18px; color: var(--dark); margin-bottom: 10px; }
+    .project-card p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tech-tag {
+      background: #f0f4ff; color: var(--primary); font-size: 12px;
+      padding: 4px 10px; border-radius: 4px; font-weight: 600;
+    }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .contact-info p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+    .contact-link { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .contact-link span { font-size: 22px; }
+    .contact-link a { color: var(--primary); text-decoration: none; font-size: 15px; font-weight: 500; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input, .contact-form textarea {
+      padding: 12px 16px; border: 2px solid #e0e4ff; border-radius: 8px;
+      font-size: 14px; outline: none; font-family: inherit; transition: border 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary); }
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+    .contact-form button {
+      background: var(--primary); color: white; border: none;
+      padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .contact-form button:hover { background: #2d3aaa; }
+
+    footer {
+      background: var(--dark); color: #aaa; text-align: center;
+      padding: 24px; font-size: 13px;
+    }
+    footer span { color: var(--primary); }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      section { padding: 60px 20px; }
+      .hero-inner h1 { font-size: 36px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">AK.</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Hi, I'm <span>Alok Kumar</span> 👋</h1>
+      <p>Computer Science student passionate about web development, building clean UIs and learning backend technologies.</p>
+      <a href="#projects" class="btn">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-title">About Me</div>
+    <p class="section-sub">A little about who I am</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a 4th year B.Tech (Computer Science) student at Kashi Institute, Varanasi. I enjoy building web applications and am currently learning Java and exploring backend development.</p>
+        <p>I started with HTML & CSS, then picked up JavaScript and React. I'm always eager to learn new technologies and build projects that solve real problems.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="num">3+</div><div class="label">Projects Built</div></div>
+          <div class="stat"><div class="num">4th</div><div class="label">Year B.Tech</div></div>
+          <div class="stat"><div class="num">7.0</div><div class="label">CGPA</div></div>
+        </div>
+      </div>
+      <div class="avatar-box">👨‍💻</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-title">Skills</div>
+    <p class="section-sub">Technologies I work with</p>
+    <div class="skills-grid">
+      <div class="skill-tag">HTML5</div>
+      <div class="skill-tag">CSS3</div>
+      <div class="skill-tag">JavaScript</div>
+      <div class="skill-tag">React (Learning)</div>
+      <div class="skill-tag">Java</div>
+      <div class="skill-tag">Git & GitHub</div>
+      <div class="skill-tag">AWS (Basics)</div>
+      <div class="skill-tag">Responsive Design</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-title">Projects</div>
+    <p class="section-sub">Things I've built</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon">📝</div>
+        <h3>To-Do App</h3>
+        <p>A task management app with add, complete, delete, and filter functionality. Data persists using localStorage.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+          <span class="tech-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🖥️</div>
+        <h3>Portfolio Website</h3>
+        <p>This personal portfolio website built from scratch using HTML and CSS — responsive and clean design.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">HTML</span>
+          <span class="tech-tag">CSS</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🧮</div>
+        <h3>Calculator (Java)</h3>
+        <p>A command-line calculator built in Java supporting basic arithmetic operations with input validation.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">OOP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-title">Contact Me</div>
+    <p class="section-sub">Let's connect!</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>I'm currently looking for internship opportunities. Whether you have a question or just want to say hi, feel free to reach out!</p>
+        <div class="contact-link">
+          <span>📧</span>
+          <a href="mailto:alokb.tech27@gmail.com">alokb.tech27@gmail.com</a>
+        </div>
+        <div class="contact-link">
+          <span>📞</span>
+          <a href="tel:+916386484363">+91 6386484363</a>
+        </div>
+        <div class="contact-link">
+          <span>📍</span>
+          <a>Varanasi, Uttar Pradesh</a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Your Email" />
+        <textarea placeholder="Your Message"></textarea>
+        <button onclick="alert('Message sent! (Demo only)')">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ by <span>Alok Kumar</span> — Varanasi, 2024</p>
+  </footer>
+
+</body>
+</html>
